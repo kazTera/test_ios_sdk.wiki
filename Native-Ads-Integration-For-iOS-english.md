@@ -39,7 +39,7 @@ Class for iOS Native Ad
 
 4. Initialize `GNNativeAdRequest` instance
     ```objc
-    _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+    _nativeAdRequest = [[GNNativeAdRequest sharedManager] initWithID:@"YOUR_SSP_APP_ID"];
     ```
 
 5. Set up `GNNativeAdRequest` delegate
@@ -50,9 +50,14 @@ Set the instance of `GNNativeAdRequestDelegate` to this delegate.
     ```
 
 6. Load Native Ad
+ - single Ad.
     ```objc
     [_nativeAdRequest loadAds];
     ```
+ - multi Ad.
+    ```objc
+    [_nativeAdRequest multiLoadAds];
+    ````
 
 7. Implement `GNNativeAdRequestDelegate` Protocol
 Implement callback function of `GNNativeAdRequestDelegate` to receive the result of native ad loading event.
@@ -90,9 +95,9 @@ The number of elements in the array `GNNativeAd` :
     - (void)viewDidLoad {
         [super viewDidLoad];
 
-        _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+        _nativeAdRequest = [[GNNativeAdRequest sharedManager] initWithID:@"YOUR_SSP_APP_ID"];
         _nativeAdRequest.delegate = self;
-        [_nativeAdRequest loadAds];
+        [_nativeAdRequest multiLoadAds];
     }
 
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
@@ -232,16 +237,20 @@ And it is also possible to control the activation of an external browser by the 
 ## Re-request Native Ad
 
 - It is neccesary to re-request native ads to display new advertismsent.
-
+   - single Ad.
     ```objc
     [_nativeAdRequest loadAds];
     ```
+ - multi Ad.
+    ```objc
+    [_nativeAdRequest multiLoadAds];
+    ````
 
 - e.g.: UITableViewController
     ```objc
     - (void)scrollViewDidScroll:(UIScrollView *)scrollView
     {
-        [_nativeAdRequest loadAds];
+        [_nativeAdRequest loadAds]; or [_nativeAdRequest multiLoadAds];
     }
     ```
 
