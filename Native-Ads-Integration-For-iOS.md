@@ -48,12 +48,12 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 6. ネイティブ広告をロードします。
-- 単一広告取得する場合は下記メソッドで広告をロードして下さい
+ - 単一広告取得する場合は下記メソッドで広告をロードして下さい
 
 ```objc
 [_nativeAdRequest loadAds];
 ```
-- 複数広告を取得する場合は下記メソッドで広告をロードして下さい
+ - 複数広告を取得する場合は下記メソッドで広告をロードして下さい
 
 ```objc
 [_nativeAdRequest multiLoadAds];
@@ -97,9 +97,9 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)viewDidLoad {
         [super viewDidLoad];
 
-        _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+        _nativeAdRequest = [[GNNativeAdRequest shardManager] initWithID:@"YOUR_SSP_APP_ID"];
         _nativeAdRequest.delegate = self;
-        [_nativeAdRequest loadAds];
+        [_nativeAdRequest multiLoadAds];
     }
 
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
