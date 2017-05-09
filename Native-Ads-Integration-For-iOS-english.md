@@ -241,7 +241,7 @@ And it is also possible to control the activation of an external browser by the 
     ```objc
     [_nativeAdRequest loadAds];
     ```
- - multi Ad.
+  - multi Ad.
     ```objc
     [_nativeAdRequest multiLoadAds];
     ````
