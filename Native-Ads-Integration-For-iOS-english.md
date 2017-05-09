@@ -242,9 +242,9 @@ And it is also possible to control the activation of an external browser by the 
     [_nativeAdRequest loadAds];
     ```
   - multi Ad.
-    ```objc
+   ```objc
     [_nativeAdRequest multiLoadAds];
-    ````
+   ```
 
 - e.g.: UITableViewController
     ```objc
